@@ -16,6 +16,7 @@ if (!Array.isArray(entries) || entries.length === 0 || entries.length > 4) {
 }
 
 const seen = new Set<string>();
+let account = "";
 for (const entry of entries) {
   if (typeof entry !== "string") {
     throw new Error("every post address must be text");
@@ -30,6 +31,12 @@ for (const entry of entries) {
     throw new Error(`repeated post address: ${entry}`);
   }
   seen.add(entry);
+  const handle = match[1].toLowerCase();
+  if (account === "") {
+    account = handle;
+  } else if (handle !== account) {
+    throw new Error("every post must come from the same X account");
+  }
 }
 
 mkdirSync(outputDir, { recursive: true });
